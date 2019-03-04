@@ -31,6 +31,9 @@ All returned data is JSON formatted. All references to a 'db' are in quotes as t
 `/funding` and `/funding/<funding_id>`
   - These are likely to be complex objects in their own right, and largely have distinct use cases from the general 'proposal' data, so may make sense to have them at a separate endpoint rather than embedding them directly into proposals. Proposals would include links to their related funding objects, and vice versa.
 
+`/contacts` and `/contacts/<contact_id>`
+  - Worth having a separate endpoint? Would probably still include the `contact` subsection for proposals, but could additionally go the other way round and give a way to get contacts, which have (links to) all the proposals they are attached to.
+
 ***
 
 _Note_ - This took the approach of a 'stupid' api, that accepts already generalised and validated 'proposals', rather than trying to transform data from various formats from different producers (ie. individual facility front ends). This was necessary here to be done quickly, but I think the approach is likely to be better for the final system as well. What makes a proposal 'valid' for a facility is complicated - the front ends define what 'valid' means, and it takes a whole application to fill that role, so it is very likely to be too complex to include in the registry.
